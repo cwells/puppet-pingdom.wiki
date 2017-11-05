@@ -4,3 +4,6 @@
 2. The users API returns 403 Forbidden.
 3. The teams API returns 403 Forbidden.
 4. Some parts of the check API require a list of userids. Because of (2), we can't obtain that list.
+
+## Update
+It turns out that API 2.1 isn't actually released yet, although parts of it work (hence the 403 Forbidden errors). As such, moving back to 2.0 API, which also requires using the legacy notification framework.
