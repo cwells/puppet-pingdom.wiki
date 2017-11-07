@@ -61,3 +61,6 @@
 - **responsetime_threshold** Triggers a down alert if the response time exceeds threshold specified in ms [Integer]	
 - **contacts** List of email addresses listed as contacts for this check [Array of strings]
 - **use_legacy_notifications** Whether to use legacy (simple) notifications. [Boolean defaults to true]
+
+### Resources
+[Pingdom API Reference](https://www.pingdom.com/resources/api/2.0)
