@@ -1,9 +1,57 @@
-# Discussion of the Pingdom API
-## Issues
-1. Properties aren't mapped one-to-one between GET and POST/PUT. This means that we have to use custom getters/setters to map the data. Because of this, we can't use `mk_resource_methods`, because apparently that is an exclusive proposition. We can either use `mk_resource_methods` _or_ have custom getters/setters, but not both. As such, the provider code is much more verbose than it could be.
-2. The users API returns 403 Forbidden.
-3. The teams API returns 403 Forbidden.
-4. Some parts of the check API require a list of userids. Because of (2), we can't obtain that list.
+### Providers and properties
+###### http
+- host 
+- port
+- url
+- auth
+- encryption
 
-## Update
-It turns out that API 2.1 isn't actually released yet, although parts of it work (hence the 403 Forbidden errors). As such, moving back to 2.0 API, which also requires using the legacy notification framework.
+###### httpcustom
+- host 
+- port
+- url
+- auth
+- encryption
+- additionalurls
+
+###### dns
+- host
+- expectedip
+- nameserver
+
+###### imap
+- port
+- stringtoexpect
+- encryption
+
+###### ping 
+- host
+
+###### pop3
+- port
+- stringtoexpect
+- encryption
+
+###### smtp
+- port
+- auth
+- stringtoexpect
+- encryption
+
+###### tcp
+- port
+- stringtosend
+- stringtoexpect
+
+###### common properties
+- name Check name [String]	
+- host Target host [String]	
+- paused Paused	[Boolean]
+- resolution Check resolution [Integer (1, 5, 15, 30, 60)]
+- sendnotificationwhendown Send notification when down n times	[Integer]
+- notifyagainevery Notify again every n result. 0 means that no extra notifications will be sent. [Integer]
+- notifywhenbackup Notify when back up again [Boolean]
+- tags Check tags. [List of Strings]	
+- probe_filters	Filters used for probe selections. [Array]	
+- ipv6 Use ipv6 instead of ipv4, if an IP address is provided as `host` property, this will be overridden by the IP address version. [Boolean]
+- responsetime_threshold Triggers a down alert if the response time exceeds threshold specified in ms [Integer]	
