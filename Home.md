@@ -20,6 +20,7 @@
 - nameserver
 
 #### imap
+- host
 - port
 - stringtoexpect
 - encryption
@@ -28,17 +29,20 @@
 - host
 
 #### pop3
+- host
 - port
 - stringtoexpect
 - encryption
 
 #### smtp
+- host
 - port
 - auth
 - stringtoexpect
 - encryption
 
 #### tcp
+- host
 - port
 - stringtosend
 - stringtoexpect
