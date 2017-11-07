@@ -44,7 +44,7 @@
 - stringtoexpect
 
 #### common properties
-- **name** Check name [String]	
+- **name** Check name, must be unique per Puppet constraints [String]	
 - **host** Target host [String]	
 - **paused** Paused	[Boolean]
 - **resolution** Check resolution [Integer (1, 5, 15, 30, 60)]
