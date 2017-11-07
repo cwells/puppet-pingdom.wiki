@@ -59,4 +59,5 @@
 - **probe_filters**	Filters used for probe selections. [Array]	
 - **ipv6** Use ipv6 instead of ipv4, if an IP address is provided as `host` property, this will be overridden by the IP address version. [Boolean]
 - **responsetime_threshold** Triggers a down alert if the response time exceeds threshold specified in ms [Integer]	
+- **contacts** List of email addresses listed as contacts for this check [Array of strings]
 - **use_legacy_notifications** Whether to use legacy (simple) notifications. [Boolean defaults to true]
