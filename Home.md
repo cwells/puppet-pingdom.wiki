@@ -47,7 +47,7 @@
 - stringtosend
 - stringtoexpect
 
-#### common properties
+### Common properties
 - **name** Check name, must be unique per Puppet constraints [String]	
 - **host** Target host [String]	
 - **paused** Paused	[Boolean]
