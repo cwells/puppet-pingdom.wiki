@@ -57,6 +57,3 @@
 |udp        |port                    |integer|Port to check                                | 
 |udp        |stringtosend            |string |String to send                               |
 |udp        |stringtoexpect          |string |Response should contain this string          |
-
-### Resources
-[Pingdom API Reference](https://www.pingdom.com/resources/api/2.0)
