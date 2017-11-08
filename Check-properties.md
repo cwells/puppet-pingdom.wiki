@@ -1,6 +1,9 @@
 ### Base properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
+|base       |username<sup>1</sup>    |string |Pingdom username                             |
+|base       |password<sup>1</sup>    |string |Pingdom password                             |
+|base       |appkey<sup>1</sup>      |string |Pingdom API key                              |
 |base       |name<sup>1</sup>        |string |Check name, must be unique                   |
 |base       |host<sup>1</sup>        |string |Target host                                  |
 |base       |contacts                |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check.| 
