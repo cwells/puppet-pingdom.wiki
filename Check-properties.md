@@ -9,7 +9,7 @@
 |base       |notifyagainevery        |integer|Notify again every n result. 0 means that no extra notifications will be sent
 |base       |notifywhenbackup        |boolean|Notify when back up again
 |base       |tags                    |array  |Check tags (list of strings)
-|base       |probe_filters           |array  |Filters used for probe selections (list of strings)
+|base       |probe_filters           |array  |Filters used for probe selections (NA, EU, APAC)
 |base       |ipv6                    |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address
 |base       |responsetime_threshold  |integer|Triggers a down alert if the response time exceeds threshold specified in ms
 |base       |contacts                |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check. 
