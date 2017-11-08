@@ -14,3 +14,20 @@
 |base       |twitteruser             |string |Twitter username                                                 |	
 
 <sup>1</sup> Required property.
+
+#### Example
+```puppet
+Pingdom_contact {
+    username    => $pingdom_username,
+    password    => $pingdom_password,
+    appkey      => $pingdom_appkey,
+    countrycode => '1',
+    countryiso  => 'US'
+}
+
+pingdom_contact { 'DevOps':
+    ensure    => present,
+    email     => 'devops@company.com',
+    cellphone => '555-222-4444'
+}
+```
