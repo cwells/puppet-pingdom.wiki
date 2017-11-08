@@ -1,3 +1,7 @@
+#### dns
+- expectedip
+- nameserver
+
 #### http
 - port
 - url
@@ -10,10 +14,6 @@
 - auth
 - encryption
 - additionalurls
-
-#### dns
-- expectedip
-- nameserver
 
 #### imap
 - port
@@ -34,6 +34,11 @@
 - encryption
 
 #### tcp
+- port
+- stringtosend
+- stringtoexpect
+
+#### udp
 - port
 - stringtosend
 - stringtoexpect
