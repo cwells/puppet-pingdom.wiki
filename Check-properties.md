@@ -62,5 +62,5 @@
 ### Other properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Even setting this to ERROR incurs a small overhead on every resource check. Leave unset in production for best performance.|
+|base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Setting this to any value incurs a small overhead on every resource check. Leave unset in production for best performance.|
 |base       |use_legacy_notifications|boolean|Whether or not to enable legacy notifications (default true)|
