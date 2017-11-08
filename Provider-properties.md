@@ -1,12 +1,10 @@
 #### http
-- host 
 - port
 - url
 - auth
 - encryption
 
 #### httpcustom
-- host 
 - port
 - url
 - auth
@@ -14,34 +12,28 @@
 - additionalurls
 
 #### dns
-- host
 - expectedip
 - nameserver
 
 #### imap
-- host
 - port
 - stringtoexpect
 - encryption
 
 #### ping 
-- host
 
 #### pop3
-- host
 - port
 - stringtoexpect
 - encryption
 
 #### smtp
-- host
 - port
 - auth
 - stringtoexpect
 - encryption
 
 #### tcp
-- host
 - port
 - stringtosend
 - stringtoexpect
