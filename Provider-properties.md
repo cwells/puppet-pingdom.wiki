@@ -54,5 +54,3 @@
 
 ### Resources
 [Pingdom API Reference](https://www.pingdom.com/resources/api/2.0)
-### Resources
-[Pingdom API Reference](https://www.pingdom.com/resources/api/2.0)
