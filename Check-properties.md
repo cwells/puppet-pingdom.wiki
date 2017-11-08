@@ -17,8 +17,9 @@
 |base       |contacts                |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check. 
 |base       |use_legacy_notifications|boolean|Whether to use legacy (simple) notifications.
 
-### Provider-specific properties
+<sup>1</sup> Required property.
 
+### Provider-specific properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
 |dns        |expectedip<sup>1</sup>  |string |IP address to expect                         |
