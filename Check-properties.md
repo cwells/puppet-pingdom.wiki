@@ -3,8 +3,8 @@
 
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|base       |name                    |string |Check name, must be unique                   |
-|base       |host                    |string |Target host                                  |	
+|base       |name<sup>1</sup>        |string |Check name, must be unique                   |
+|base       |host<sup>1</sup>        |string |Target host                                  |	
 |base       |paused                  |boolean|Paused                                       |
 |base       |resolution              |integer|Check resolution (1, 5, 15, 30, 60)
 |base       |sendnotificationwhendown|boolean|Send notification when down n times
@@ -57,3 +57,5 @@
 |udp        |port                    |integer|Port to check                                | 
 |udp        |stringtosend            |string |String to send                               |
 |udp        |stringtoexpect          |string |Response should contain this string          |
+
+<sup>1</sup> Required property.
