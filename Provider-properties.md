@@ -1,3 +1,22 @@
+
+### Base properties
+
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
+|base       |name                    |string |Check name, must be unique                   |
+|base       |host                    |string |Target host                                  |	
+|base       |paused                  |boolean|Paused                                       |
+|base       |resolution              |integer|Check resolution (1, 5, 15, 30, 60)
+|base       |sendnotificationwhendown|boolean|Send notification when down n times
+|base       |notifyagainevery        |integer|Notify again every n result. 0 means that no extra notifications will be sent
+|base       |notifywhenbackup        |boolean|Notify when back up again
+|base       |tags                    |array  |Check tags (list of strings)
+|base       |probe_filters           |array  |Filters used for probe selections (list of strings)
+|base       |ipv6                    |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address
+|base       |responsetime_threshold  |integer|Triggers a down alert if the response time exceeds threshold specified in ms
+|base       |contacts                |array  |List of email addresses listed as contacts for this check (list of strings)
+|base       |use_legacy_notifications|boolean|Whether to use legacy (simple) notifications.
+
 ### Provider-specific properties
 
 |Provider   |Property                |Type   |Description                                  |
@@ -38,23 +57,6 @@
 |udp        |port                    |integer|Port to check                                | 
 |udp        |stringtosend            |string |String to send                               |
 |udp        |stringtoexpect          |string |Response should contain this string          |
-
-### Common properties
-|Provider   |Property                |Type   |Description                                  |
-|-----------|------------------------|-------|-------------------------------------------- |
-|           |name                    |string |Check name, must be unique                   |
-|           |host                    |string |Target host                                  |	
-|           |paused                  |boolean|Paused                                       |
-|           |resolution              |integer|Check resolution (1, 5, 15, 30, 60)
-|           |sendnotificationwhendown|boolean|Send notification when down n times
-|           |notifyagainevery        |integer|Notify again every n result. 0 means that no extra notifications will be sent
-|           |notifywhenbackup        |boolean|Notify when back up again
-|           |tags                    |array  |Check tags (list of strings)
-|           |probe_filters           |array  |Filters used for probe selections (list of strings)
-|           |ipv6                    |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address
-|           |responsetime_threshold  |integer|Triggers a down alert if the response time exceeds threshold specified in ms
-|           |contacts                |array  |List of email addresses listed as contacts for this check (list of strings)
-|           |use_legacy_notifications|boolean|Whether to use legacy (simple) notifications.
 
 ### Resources
 [Pingdom API Reference](https://www.pingdom.com/resources/api/2.0)
