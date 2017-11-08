@@ -14,7 +14,7 @@
 |base       |probe_filters           |array  |Filters used for probe selections (list of strings)
 |base       |ipv6                    |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address
 |base       |responsetime_threshold  |integer|Triggers a down alert if the response time exceeds threshold specified in ms
-|base       |contacts                |array  |List of contact names for this check (list of strings). These contacts will be autorequired, so it's not necessary to `require` them explicitly. 
+|base       |contacts                |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check. 
 |base       |use_legacy_notifications|boolean|Whether to use legacy (simple) notifications.
 
 ### Provider-specific properties
