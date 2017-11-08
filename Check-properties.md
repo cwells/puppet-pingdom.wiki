@@ -58,3 +58,9 @@
 |udp        |stringtoexpect          |string |Response should contain this string          |
 
 <sup>1</sup> Required property.
+
+### Other properties
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
+|base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG)|
+|base       |use_legacy_notifications|boolean|Whether or not to enable legacy notifications (default true)|
