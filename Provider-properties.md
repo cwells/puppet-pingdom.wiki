@@ -38,6 +38,10 @@
 |udp        |port                    |integer|Port to check                                | 
 |udp        |stringtosend            |string |String to send                               |
 |udp        |stringtoexpect          |string |Response should contain this string          |
+
+### Common properties
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
 |           |name                    |string |Check name, must be unique                   |
 |           |host                    |string |Target host                                  |	
 |           |paused                  |boolean|Paused                                       |
