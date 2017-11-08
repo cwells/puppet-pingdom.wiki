@@ -1,1 +1,1 @@
-Welcome to the puppet-pingdom wiki!
+Detailed information on provider properties can be found over there --->
