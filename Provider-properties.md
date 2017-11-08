@@ -7,12 +7,20 @@
 - url
 - auth
 - encryption
+- shouldcontain,
+- shouldnotcontain
+- postdata
+- requestheaders
 
 #### httpcustom
 - port
 - url
 - auth
 - encryption
+- shouldcontain,
+- shouldnotcontain
+- postdata
+- requestheaders
 - additionalurls
 
 #### imap
