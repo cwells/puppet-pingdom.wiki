@@ -21,10 +21,10 @@
 
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|dns        |expectedip              |string |IP address to expect                         |
-|dns        |nameserver              |string |DNS server to use                            |
+|dns        |expectedip<sup>1</sup>  |string |IP address to expect                         |
+|dns        |nameserver<sup>1</sup>  |string |DNS server to use                            |
 |http       |port                    |integer|Port to check                                |
-|http       |url                     |string |URL to check                                 |
+|http       |url<sup>1</sup>         |string |URL to check                                 |
 |http       |auth                    |string |String of the form "username:password"       |
 |http       |encryption              |boolean|Use encryption                               |
 |http       |shouldcontain           |string |HTTP response should contain this string     |
@@ -32,7 +32,7 @@
 |http       |postdata                |hash   |Hash of POST parameters                      |
 |http       |requestheaders          |hash   |Hash of HTTP request headers                 |
 |httpcustom |port                    |integer|Port to check                                |
-|httpcustom |url                     |string |URL to check                                 |
+|httpcustom |url<sup>1</sup>         |string |URL to check                                 |
 |httpcustom |auth                    |string |String of the form "username:password"       |
 |httpcustom |encryption              |boolean|Use encryption                               |
 |httpcustom |shouldcontain           |string |HTTP response should contain this string     |
@@ -41,21 +41,21 @@
 |httpcustom |requestheaders          |hash   |Hash of HTTP request headers                 |
 |httpcustom |additionalurls          |array  |Array of strings with URLs (including scheme)|
 |imap       |port                    |integer|Port to check                                |
-|imap       |stringtoexpect          |string |Response should contain this string          |
+|imap       |stringtoexpect<sup>1</sup>|string |Response should contain this string          |
 |imap       |encryption              |boolean|Use encryption                               |
 |ping       |                        |       |                                             |
 |pop3       |port                    |integer|Port to check                                | 
 |pop3       |stringtoexpect          |string |Response should contain this string          | 
 |pop3       |encryption              |boolean|Use encryption                               | 
-|smtp       |port                    |integer|Port to check                                | 
-|smtp       |auth                    |string |String of the form "username:password"       |     
-|smtp       |stringtoexpect          |string |Response should contain this string          |
-|smtp       |encryption              |boolean|Use encryption                               | 
-|tcp        |port                    |integer|Port to check                                | 
-|tcp        |stringtosend            |string |String to send                               |
-|tcp        |stringtoexpect          |string |Response should contain this string          |
-|udp        |port                    |integer|Port to check                                | 
-|udp        |stringtosend            |string |String to send                               |
-|udp        |stringtoexpect          |string |Response should contain this string          |
+|smtp       |port                      |integer|Port to check                                | 
+|smtp       |auth                      |string |String of the form "username:password"       |     
+|smtp       |stringtoexpect            |string |Response should contain this string          |
+|smtp       |encryption                |boolean|Use encryption                               | 
+|tcp        |port<sup>1</sup>          |integer|Port to check                                | 
+|tcp        |stringtosend<sup>1</sup>  |string |String to send                               |
+|tcp        |stringtoexpect<sup>1</sup>|string |Response should contain this string          |
+|udp        |port<sup>1</sup>          |integer|Port to check                                | 
+|udp        |stringtosend<sup>1</sup>  |string |String to send                               |
+|udp        |stringtoexpect<sup>1</sup>|string |Response should contain this string          |
 
 <sup>1</sup> Required property.
