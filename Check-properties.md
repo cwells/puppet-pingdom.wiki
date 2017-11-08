@@ -67,3 +67,38 @@
 |-----------|------------------------|-------|-------------------------------------------- |
 |base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Setting this to any value incurs a small overhead on every resource check. Leave unset in production for best performance.|
 |base       |use_legacy_notifications|boolean|Enable legacy notifications (default: true)|
+
+### Examples
+```puppet
+Pingdom_check {
+    username => $pingdom_username,
+    password => $pingdom_password,
+    appkey   => $pingdom_appkey,
+    contacts => [
+        'DevOps',
+        'DevOps Pager'
+    ],
+    paused   => true
+}
+
+pingdom_check { "http://${facts['fqdn']}/check":
+    ensure           => present,
+    provider         => 'http',
+    host             => $facts['fqdn'],
+    url              => '/check',
+    postdata         => {
+        username => 'admin',
+        password => 'p@ssw0rd'
+    },
+    requestheaders   => {
+        'Content-Type' => 'x-application/json',
+        'Auth-Token'   => 'XXX892N123456'
+    },
+    shouldcontain    => 'healthy',
+    resolution       => 5,
+    ipv6             => false,
+    notifyagainevery => 0,
+    notifywhenbackup => false,
+    tags             => ['http', 'puppet-managed']
+}
+```
