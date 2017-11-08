@@ -1,6 +1,6 @@
 |Provider   |Property                |Type   |Description                                                                  |
 |-----------|------------------------|-------|-------------------------------------------------------------------|
-|base       |name                    |string |Check name, must be unique                                         |
+|base       |name                    |string |Contact name, must be unique                                       |
 |base       |email                   |string |Contact email address                                              |
 |base       |cellphone               |string |Contact cellphone number                                           |	
 |base       |countrycode             |string |Phone number country code (e.g. "1" for US)                        |	
