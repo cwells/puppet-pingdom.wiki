@@ -1,10 +1,19 @@
+|Provider   |Property   |Type   |Description          |Notes|
+|-----------|-----------|-------|---------------------|-----|
+|dns        |expectedip |string | IP address to expect|     |
+|dns        |nameserver |string |DNS server to use    |     |
+|http       |port       |integer|Port to check        |     |
+|http       |url        |string |URL to check         |     |
+|http       |auth       |string |"username:password"  |     
+
+|
 #### dns
-- expectedip
-- nameserver
+- expectedip [String]
+- nameserver [String]
 
 #### http
-- port
-- url
+- port [Integer]
+- url [String]
 - auth
 - encryption
 - shouldcontain,
