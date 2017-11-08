@@ -25,7 +25,7 @@
 |dns        |nameserver              |string |DNS server to use                            |
 |http       |port                    |integer|Port to check                                |
 |http       |url                     |string |URL to check                                 |
-|http       |auth                    |string |"username:password"                          |
+|http       |auth                    |string |String of the form "username:password"       |
 |http       |encryption              |boolean|Use encryption                               |
 |http       |shouldcontain           |string |HTTP response should contain this string     |
 |http       |shouldnotcontain        |string |HTTP response should not contain this string |
@@ -33,7 +33,7 @@
 |http       |requestheaders          |hash   |Hash of HTTP request headers                 |
 |httpcustom |port                    |integer|Port to check                                |
 |httpcustom |url                     |string |URL to check                                 |
-|httpcustom |auth                    |string |"username:password"                          |
+|httpcustom |auth                    |string |String of the form "username:password"       |
 |httpcustom |encryption              |boolean|Use encryption                               |
 |httpcustom |shouldcontain           |string |HTTP response should contain this string     |
 |httpcustom |shouldnotcontain        |string |HTTP response should not contain this string |
@@ -48,7 +48,7 @@
 |pop3       |stringtoexpect          |string |Response should contain this string          | 
 |pop3       |encryption              |boolean|Use encryption                               | 
 |smtp       |port                    |integer|Port to check                                | 
-|smtp       |auth                    |string |"username:password"                          |     
+|smtp       |auth                    |string |String of the form "username:password"       |     
 |smtp       |stringtoexpect          |string |Response should contain this string          |
 |smtp       |encryption              |boolean|Use encryption                               | 
 |tcp        |port                    |integer|Port to check                                | 
