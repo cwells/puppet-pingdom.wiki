@@ -1,6 +1,4 @@
-
 ### Base properties
-
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
 |base       |name<sup>1</sup>        |string |Check name, must be unique                   |
