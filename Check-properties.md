@@ -87,13 +87,13 @@ pingdom_check { "http://${facts['fqdn']}/check":
     provider         => 'http',
     host             => $facts['fqdn'],
     url              => '/check',
-    postdata         => {
+    postdata         => Sensitive({
         username => 'admin',
         password => 'p@ssw0rd'
-    },
+    }),
     requestheaders   => {
         'Content-Type' => 'x-application/json',
-        'Auth-Token'   => 'XXX892N123456'
+        'Auth-Token'   => Sensitive('XXX892N123456')
     },
     shouldcontain    => 'healthy',
     resolution       => 5,
