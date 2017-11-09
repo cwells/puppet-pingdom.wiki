@@ -1,11 +1,11 @@
 ### Base properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|base       |username<sup>1</sup>    |string |Pingdom username                             |
-|base       |password<sup>1</sup>    |string |Pingdom password                             |
-|base       |appkey<sup>1</sup>      |string |Pingdom API key                              |
-|base       |name<sup>1</sup>        |string |Check name, must be unique                   |
-|base       |host<sup>1</sup>        |string |Target host                                  |
+|base       |username <sup>1</sup>   |string |Pingdom username                             |
+|base       |password <sup>1</sup>   |string |Pingdom password                             |
+|base       |appkey <sup>1</sup>     |string |Pingdom API key                              |
+|base       |name <sup>1</sup>       |string |Check name, must be unique                   |
+|base       |host <sup>1</sup>       |string |Target host                                  |
 |base       |contacts                |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check.| 
 |base       |ipv6                    |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address                      |	
 |base       |notifyagainevery        |integer|Notify again every n result. 0 means that no extra notifications will be sent|
@@ -23,9 +23,9 @@
 ### Provider-specific properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|dns        |expectedip<sup>1</sup>  |string |IP address to expect                         |
-|dns        |nameserver<sup>1</sup>  |string |DNS server to use                            |
-|http       |url<sup>1</sup>         |string |URL to check                                 |
+|dns        |expectedip <sup>1</sup> |string |IP address to expect                         |
+|dns        |nameserver <sup>1</sup> |string |DNS server to use                            |
+|http       |url <sup>1</sup>        |string |URL to check                                 |
 |http       |auth                    |string |String of the form "username:password"       |
 |http       |encryption              |boolean|Use encryption                               |
 |http       |port                    |integer|Port to check                                |
@@ -33,7 +33,7 @@
 |http       |requestheaders          |hash   |Hash of HTTP request headers                 |
 |http       |shouldcontain           |string |HTTP response should contain this string     |
 |http       |shouldnotcontain        |string |HTTP response should not contain this string |
-|httpcustom |url<sup>1</sup>         |string |URL to check                                 |
+|httpcustom |url <sup>1</sup>        |string |URL to check                                 |
 |httpcustom |additionalurls          |array  |Array of strings with URLs (including scheme)|
 |httpcustom |auth                    |string |String of the form "username:password"       |
 |httpcustom |encryption              |boolean|Use encryption                               |
