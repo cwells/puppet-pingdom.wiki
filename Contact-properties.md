@@ -15,7 +15,14 @@
 
 <sup>1</sup> Required property.
 
-#### Example
+### Other properties
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
+|base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Setting this to any value incurs a small overhead on every resource check. Leave unset in production for best performance.|
+|base       |use_legacy_notifications|boolean|Enable legacy notifications (default: true)|
+|base       |credentials_file        |string |Path to YAML file containing Pingdom credentials. Useful for debugging and testing. Don't use in production.|
+
+### Examples
 ```puppet
 Pingdom_contact {
     username    => $pingdom_username,
