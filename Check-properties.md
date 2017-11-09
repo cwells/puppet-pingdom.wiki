@@ -23,9 +23,9 @@
 ### Provider-specific properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|dns        |expectedip <sup>1</sup> |string |IP address to expect                         |
-|dns        |nameserver <sup>1</sup> |string |DNS server to use                            |
-|http       |url <sup>1</sup>        |string |URL to check                                 |
+|dns        |expectedip <sup>[1]</sup> |string |IP address to expect                         |
+|dns        |nameserver <sup>[1]</sup> |string |DNS server to use                            |
+|http       |url <sup>[1]</sup>        |string |URL to check                                 |
 |http       |auth                    |string |String of the form "username:password"       |
 |http       |encryption              |boolean|Use encryption                               |
 |http       |port                    |integer|Port to check                                |
@@ -33,7 +33,7 @@
 |http       |requestheaders          |hash   |Hash of HTTP request headers                 |
 |http       |shouldcontain           |string |HTTP response should contain this string     |
 |http       |shouldnotcontain        |string |HTTP response should not contain this string |
-|httpcustom |url <sup>1</sup>        |string |URL to check                                 |
+|httpcustom |url <sup>[1]</sup>        |string |URL to check                                 |
 |httpcustom |additionalurls          |array  |Array of strings with URLs (including scheme)|
 |httpcustom |auth                    |string |String of the form "username:password"       |
 |httpcustom |encryption              |boolean|Use encryption                               |
