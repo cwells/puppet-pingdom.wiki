@@ -67,7 +67,7 @@
 |-----------|------------------------|-------|-------------------------------------------- |
 |base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Setting this to any value incurs a small overhead on every resource check. Leave unset in production for best performance.|
 |base       |use_legacy_notifications|boolean|Enable legacy notifications (default: true)|
-|base       |credentials_file        |string |Path to YAML file containing Pingdom credentials. Useful for debugging and testing. Don't use in production.|
+|base       |credentials_file        |string |Path to YAML file containing Pingdom credentials. Useful for debugging and testing. Don't use in production. If present, other credential options are ignored.|
 ### Examples
 ```puppet
 Pingdom_check {
