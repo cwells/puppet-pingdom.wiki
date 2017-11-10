@@ -68,14 +68,15 @@
 ### Examples
 ```puppet
 Pingdom_check {
-    username => Sensitive($pingdom_username),
-    password => Sensitive($pingdom_password),
-    appkey   => $pingdom_appkey,
-    contacts => [
+    username    => Sensitive($pingdom_username),
+    password    => Sensitive($pingdom_password),
+    appkey      => $pingdom_appkey,
+    contacts    => [
         'DevOps',
         'DevOps Pager'
     ],
-    paused   => true
+    paused      => true,
+    filter_tags => ['puppet-managed']
 }
 
 pingdom_check { "http://${facts['fqdn']}/check":
