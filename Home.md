@@ -17,7 +17,9 @@ pingdom_check { 'http://domain.com':
     tags => ['puppet-managed']
 }
 ```
+Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are _or_'d together, rather than `and`'d. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar', not require both. This means that the obvious strategy of using an increasing number of tags to pinpoint results won't work (e.g. `filter_tags => ['puppet-managed', 'us-west-2']`). Instead you might try using delimited tags (e.g. `filter_tags => ['puppet-managed_us-west-2]`). I'm just really sad that someone at Pingdom thought this was a good filtering method.
 
 ---
+
 ### Note about properties
 If you do not assign a value to a property in your manifest, then that property is considered _unmanaged_ and will not be altered. This means that if you prefer to manage a property such as `contacts` via the web interface, then simply never set the `contacts` property on your check and your manual changes will be left intact.
