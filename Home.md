@@ -23,16 +23,32 @@ However, this won't scale very well if all your hosts are tagged with the same t
 
 Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are _or_'d together, rather than _and_'d. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar', but not require both. As such, the obvious strategy of using an increasing number of tags to narrow results won't work.
 
-A couple alternate strategies come to mind:
+A few alternate strategies come to mind:
 
-###### 1. Composite tags 
+###### 1. Keep it simple
+If you can group hosts together in a logical way that allows for simple tagging and relatively small group sizes, then just do that:
+
+```puppet
+$region = 'us-west-2'
+Pingdom_check {
+    filter_tags => [$region],
+    tags        => [$region]
+}
+
+pingdom_check { "http://${facts['fqdn]}/check":
+    type => 'http',
+    url  => "http://${facts['fqdn]}/check"
+}
+```
+
+###### 2. Composite tags 
 For example, `filter_tags => ['puppet-managed_us-west-2_production']`). Pretty nasty, and seems likely to violate tag-length limits, let's move on.
 
-###### 2. Hashed tags
+###### 3. Hashed tags
 If you have hundreds or thousands of checks to manage (or just want things to be as efficient as possible), tag each check with quasi-unique value, and then specify `filter_tags` on each check with the same hash, e.g. 
 
 ```puppet
-$filter_tag = 'puppet-' + sha1($facts['fqdn'])
+$filter_tag = 'puppet-' + sha1($facts['fqdn'])[0,7]
 
 pingdom_check { "http://${facts['fqdn]}/check":
     type        => 'http',
