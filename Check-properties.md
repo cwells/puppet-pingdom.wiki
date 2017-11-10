@@ -72,8 +72,8 @@
 ### Examples
 ```puppet
 Pingdom_check {
-    username => $pingdom_username,
-    password => $pingdom_password,
+    username => Sensitive($pingdom_username),
+    password => Sensitive($pingdom_password),
     appkey   => $pingdom_appkey,
     contacts => [
         'DevOps',
