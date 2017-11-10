@@ -33,7 +33,16 @@ $filter_tag = 'puppet-' + sha1($facts['fqdn'])
 pingdom_check { "http://${facts['fqdn]}/check":
     type        => 'http',
     url         => "http://${facts['fqdn]}/check",
-    tags        => [ $filter_tag, 'puppet-managed' ],
+    tags        => [ $filter_tag, 'http' ],
+    filter_tags => [ $filter_tag ]
+}
+
+pingdom_check { "dns://${facts['fqdn]}":
+    type        => 'dns',
+    host        => "${facts['fqdn']}",
+    expectedip  => '1.2.3.4',
+    nameserver  => '8.8.8.8',
+    tags        => [ $filter_tag, 'dns' ],
     filter_tags => [ $filter_tag ]
 }
 ```
