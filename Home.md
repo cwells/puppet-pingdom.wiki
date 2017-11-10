@@ -25,16 +25,16 @@ A couple alternate strategies come to mind:
 For example, `filter_tags => ['puppet-managed_us-west-2_production]`). Pretty nasty.
 
 ###### hashed tags
-If you have hundreds or thousands of checks to manage, tag each check with the hash of a unique value, and then specify a `filter_tag` on each check with the same hash, e.g. 
+If you have hundreds or thousands of checks to manage, tag each check with quasi-unique value, and then specify a `filter_tag` on each check with the same hash, e.g. 
 
 ```puppet
-$tag_hash = sha1($facts['fqdn'])
+$filter_tag = base64($facts['fqdn'])
 
 pingdom_check { "http://${facts['fqdn]}/check":
     type        => 'http',
     url         => "http://${facts['fqdn]}/check",
-    tags        => [ $tag_hash, 'puppet-managed' ],
-    filter_tags => [ $tag_hash ]
+    tags        => [ $filter_tag, 'puppet-managed' ],
+    filter_tags => [ $filter_tag ]
 }
 ```
 
