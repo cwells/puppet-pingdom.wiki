@@ -17,9 +17,9 @@ pingdom_check { 'http://domain.com':
     tags => ['puppet-managed']
 }
 ```
-Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are _or_'d together, rather than _and_'d. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar', but not require both. As such, the obvious strategy of using an increasing number of tags to pinpoint results won't work (e.g. `filter_tags => ['puppet-managed', 'us-west-2', 'http']`). 
+Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are _or_'d together, rather than _and_'d. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar', but not require both. As such, the obvious strategy of using an increasing number of tags to pinpoint results won't work (e.g. `filter_tags => ['puppet-managed', 'us-west-2', 'http']` would be an ideal solution, were the API to support it). 
 
-A couple strategies come to mind:
+A couple alternate strategies come to mind:
 
 ###### delimited tags 
 For example, `filter_tags => ['puppet-managed_us-west-2_http]`). Probably won't scale unless you can define domains that are small enough (`us-west-2` might have too many hosts in it).
