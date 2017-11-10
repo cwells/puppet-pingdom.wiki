@@ -1,1 +1,10 @@
+0.4.2 introduces an important new parameter, `filter_tags => []`. This parameter is a list of tags that restrict queries to only resources tagged with a tag from this list. The reason this is such an important feature is that it can _vastly_ reduce the amount of traffic being sent from the API as well as the amount of data that must be processed inside the module.
+
+Additionally, this feature provides guardrails to help ensure that only the right checks are being manipulated (remember, Pingdom doesn't prevent you from creating checks with duplicate names, even though Puppet ensures uniqueness in the catalog). 
+
+`filter_tags`, when combined with a planned feature (tentatively named `base_tags`), will guarantee that Puppet is only controlling the resources you want it to.
+
+In short, use them.
+---
+
 Note about properties: if you do not assign a value to a property in your manifest, then that property is considered unmanaged and will not be altered. This means that if you prefer to manage a property such as `tags` via the web interface, then simply never set the `tags` property on your check and your manual changes will be left intact.
