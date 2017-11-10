@@ -24,10 +24,10 @@ However, this won't scale very well if all your hosts are tagged with the same t
 
 Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are joined with `or` logic rather than `and`. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar'. As such, the obvious strategy of using an increasing number of tags to narrow results won't work (in fact, the opposite is true).
 
-A few alternate strategies come to mind:
+A few tagging strategies come to mind:
 
 ###### 1. Keep it simple
-If you can group hosts together in a logical way that allows for simple tagging and relatively small group sizes, then just do that:
+If you have a small number of checks and can group hosts together in a logical way that allows for simple tagging, then just do that:
 
 ```puppet
 $region = 'us-west-2'
