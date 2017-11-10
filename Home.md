@@ -51,6 +51,8 @@ pingdom_check { "dns://${facts['fqdn]}":
 
 This would limit the query results to resources tagged with the sha1-encoded version of `$facts['fqdn']` (which would presumably only be a few checks).
 
+See also issue#13.
+
 ---
 
 ### Note about properties
