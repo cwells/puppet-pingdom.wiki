@@ -19,6 +19,15 @@ pingdom_check { 'http://domain.com':
 ```
 Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are _or_'d together, rather than _and_'d. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar', not require both. This means that the obvious strategy of using an increasing number of tags to pinpoint results won't work (e.g. `filter_tags => ['puppet-managed', 'us-west-2']`). Instead you might try using delimited tags (e.g. `filter_tags => ['puppet-managed_us-west-2]`). I'm just really sad that someone at Pingdom thought this was a good filtering method.
 
+If you have thousands of checks, one strategy that would succeed would be to tag each check with a semi-unique hash, and then specify a `filter_tag` on each check with the same hash, e.g.
+```puppet
+$tag_hash = sha1($facts['fqdn'])
+pingdom_check { "http://${facts['fqdn]}/check":
+    tags        => [ $tag_hash, 'puppet-managed' ],
+    filter_tags => [ $tag_hash ]
+}
+```
+This would limit the query results to resources tagged with the SHA1 hash of the `$facts['fqdn']` (which would presumably not be _too_ many).
 ---
 
 ### Note about properties
