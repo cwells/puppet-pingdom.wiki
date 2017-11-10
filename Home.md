@@ -19,6 +19,7 @@ pingdom_check { 'http://domain.com':
     tags => ['puppet-managed']
 }
 ```
+This will cause Puppet to only create and request checks that are tagged 'puppet-managed'. This will eliminate any manually created checks from our queries.
 However, this won't scale very well if all your hosts are tagged with the same tag. We need some way to reduce the scope of the API query. The first thought is multiple tags, e.g. `filter_tags => ['puppet-managed', 'us-west-2', 'production']`. This would be the perfect solution.
 
 Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would hope. Tags are _or_'d together, rather than _and_'d. This means that `filter_tags => ['foo', 'bar']` will affect resources tagged 'foo' _or_ 'bar', but not require both. As such, the obvious strategy of using an increasing number of tags to narrow results won't work.
