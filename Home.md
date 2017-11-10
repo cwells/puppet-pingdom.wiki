@@ -21,8 +21,7 @@ Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would h
 
 A couple strategies come to mind:
 - Use delimited tags (e.g. `filter_tags => ['puppet-managed_us-west-2]`). Probably won't scale ;-)
-- If you have thousands of checks, one strategy that might succeed would be to tag each check with the hash of a unique value, and then specify a `filter_tag` on each check with the same hash, e.g.
-```puppet
+- If you have thousands of checks, one strategy that might succeed would be to tag each check with the hash of a unique value, and then specify a `filter_tag` on each check with the same hash, e.g. ```puppet
 $tag_hash = sha1($facts['fqdn'])
 
 pingdom_check { "http://${facts['fqdn]}/check":
