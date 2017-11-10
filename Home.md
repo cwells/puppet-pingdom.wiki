@@ -4,7 +4,19 @@ Additionally, this feature provides guardrails to help ensure that only the righ
 
 `filter_tags`, when combined with a planned feature (tentatively named `base_tags`), will guarantee that Puppet is only controlling the resources you want it to.
 
-In short, use them.
+You can start by adding this to your manifests:
+
+```puppet
+Pingdom_check {
+    filter_tags => ['puppet-managed']
+}
+
+pingdom_check { 'http://domain.com':
+    ensure => present,
+    tags   => ['puppet-managed']
+}
+```
+
 ---
 
 Note about properties: if you do not assign a value to a property in your manifest, then that property is considered unmanaged and will not be altered. This means that if you prefer to manage a property such as `tags` via the web interface, then simply never set the `tags` property on your check and your manual changes will be left intact.
