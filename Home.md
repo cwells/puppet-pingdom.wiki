@@ -27,7 +27,9 @@ pingdom_check { "http://${facts['fqdn]}/check":
     filter_tags => [ $tag_hash ]
 }
 ```
+
 This would limit the query results to resources tagged with the SHA1 hash of the `$facts['fqdn']` (which would presumably not be _too_ many).
+
 ---
 
 ### Note about properties
