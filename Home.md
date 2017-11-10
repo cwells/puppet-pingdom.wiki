@@ -45,7 +45,7 @@ pingdom_check { "http://${facts['fqdn]}/check":
 For example, `filter_tags => ['puppet-managed_us-west-2_production']`). Pretty nasty, and seems likely to violate tag-length limits, let's move on.
 
 ###### 3. Hashed tags
-If you have hundreds or thousands of checks to manage (or just want things to be as efficient as possible), tag each check with quasi-unique value, and then specify `filter_tags` on each check with the same hash, e.g. 
+If you have hundreds or thousands of checks to manage (or just want things to be as efficient as possible), tag each check with quasi-unique value, and then specify `filter_tags` on each check with the same hash, e.g.: 
 
 ```puppet
 $filter_tag = 'puppet-' + sha1($facts['fqdn'])[0,7]
