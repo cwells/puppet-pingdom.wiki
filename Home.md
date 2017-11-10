@@ -21,7 +21,7 @@ Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would h
 
 A couple alternate strategies come to mind:
 
-###### Delimited tags 
+###### Composite tags 
 For example, `filter_tags => ['puppet-managed_us-west-2_production]`). Pretty nasty, let's move on.
 
 ###### Hashed tags
