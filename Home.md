@@ -22,7 +22,7 @@ Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would h
 A couple alternate strategies come to mind:
 
 ###### delimited tags 
-For example, `filter_tags => ['puppet-managed_us-west-2_http]`). Probably won't scale unless you can define domains that are small enough (`us-west-2` might have too many hosts in it).
+For example, `filter_tags => ['puppet-managed_us-west-2_http]`). Pretty nasty.
 
 ###### hashed tags
 If you have hundreds or thousands of checks to manage, tag each check with the hash of a unique value, and then specify a `filter_tag` on each check with the same hash, e.g. 
