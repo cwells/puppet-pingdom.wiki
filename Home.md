@@ -21,9 +21,11 @@ Unfortunately, the `filter_tags` parameter doesn't work _quite_ like one would h
 
 A couple strategies come to mind:
 
-1) Use delimited tags (e.g. `filter_tags => ['puppet-managed_us-west-2]`). Probably won't scale unless you can define domains that are small enough.
+###### delimited tags 
+For example, `filter_tags => ['puppet-managed_us-west-2]`). Probably won't scale unless you can define domains that are small enough (`us-west-2` might have too many hosts in it).
 
-2) If you have thousands of checks, tag each check with the hash of a unique value, and then specify a `filter_tag` on each check with the same hash, e.g. 
+###### hashed tags
+If you have hundreds or thousands of checks to manage, tag each check with the hash of a unique value, and then specify a `filter_tag` on each check with the same hash, e.g. 
 
 ```puppet
 $tag_hash = sha1($facts['fqdn'])
