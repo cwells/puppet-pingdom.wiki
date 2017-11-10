@@ -38,7 +38,7 @@ pingdom_check { "http://${facts['fqdn]}/check":
 }
 ```
 
-This would limit the query results to resources tagged with the SHA1 hash of the `$facts['fqdn']` (which would presumably only be a few checks).
+This would limit the query results to resources tagged with the base64 encoded version of `$facts['fqdn']` (which would presumably only be a few checks).
 
 ---
 
