@@ -5,7 +5,7 @@ The key thing to know here is that the Pingdom API doesn't offer a search featur
 
 In addition to enhancing performance, this feature also provides guardrails to help ensure that only the right checks are being manipulated (remember, Pingdom doesn't prevent you from creating checks with duplicate names, even though Puppet ensures uniqueness in the catalog). 
 
-`filter_tags`, when combined with a planned feature (tentatively named `base_tags`), will guarantee that Puppet is only requesting information about the resources you want it to.
+`filter_tags` helps ensure that Puppet is only requesting information about the resources you need it to.
 
 You can start by adding this to your manifests:
 
