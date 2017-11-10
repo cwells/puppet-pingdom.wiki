@@ -12,8 +12,8 @@ Pingdom_check {
 }
 
 pingdom_check { 'http://domain.com':
-    ensure => present,
-    tags   => ['puppet-managed']
+    url  => 'http://domain.com',
+    tags => ['puppet-managed']
 }
 ```
 
