@@ -1,9 +1,9 @@
 ### The importance of `filter_tags`
-[0.4.2](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduced an important new parameter, `filter_tags => []`. This parameter is a list of tags that restrict API queries to only return resources tagged with a tag from this list. The reason this is such an important feature is that it can _vastly_ reduce the amount of traffic being sent from the API as well as the amount of data that must be processed inside the module. Without this feature, _every_ resource will request an HTTP payload containing the _entire_ list of every check in your account. That can be a lot of data.
+[0.4.2](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduced an important new parameter, `filter_tags => []`. This parameter is a list of tags that restrict API queries to only return resources tagged with a tag from this list. The reason this is such an important feature is that it can _vastly_ reduce the amount of traffic being sent from the API as well as the amount of data that must be processed inside the module. Without this feature, _every_ resource will request an HTTP payload containing the _entire_ list of every check in your account. 
 
 Additionally, this feature provides guardrails to help ensure that only the right checks are being manipulated (remember, Pingdom doesn't prevent you from creating checks with duplicate names, even though Puppet ensures uniqueness in the catalog). 
 
-`filter_tags`, when combined with a planned feature (tentatively named `base_tags`), will guarantee that Puppet is only controlling the resources you want it to.
+`filter_tags`, when combined with a planned feature (tentatively named `base_tags`), will guarantee that Puppet is only requesting information about the resources you want it to.
 
 You can start by adding this to your manifests:
 
