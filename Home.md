@@ -19,4 +19,4 @@ pingdom_check { 'http://domain.com':
 
 ---
 
-Note about properties: if you do not assign a value to a property in your manifest, then that property is considered unmanaged and will not be altered. This means that if you prefer to manage a property such as `tags` via the web interface, then simply never set the `tags` property on your check and your manual changes will be left intact.
+Note about properties: if you do not assign a value to a property in your manifest, then that property is considered unmanaged and will not be altered. This means that if you prefer to manage a property such as `contacts` via the web interface, then simply never set the `contacts` property on your check and your manual changes will be left intact.
