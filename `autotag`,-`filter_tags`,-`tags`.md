@@ -71,8 +71,3 @@ pingdom_check { "dns://${facts['fqdn]}":
 This would limit the query results to resources tagged with the sha1-encoded version of `$facts['fqdn']` (which would presumably only be a few checks).
 
 See also [this issue](https://github.com/cwells/puppet-pingdom/issues/13), which tracks a potential solution to this problem.
-
----
-
-### Note about properties
-If you do not assign a value to a property in your manifest, then that property is considered _unmanaged_ and will not be altered. This means that if you prefer to manage a property such as `contacts` via the web interface, then simply never set the `contacts` property on your check and your manual changes will be left intact.
