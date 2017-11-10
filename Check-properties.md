@@ -37,11 +37,7 @@
 |httpcustom |additionalurls          |array  |Array of strings with URLs (including scheme)|
 |httpcustom |auth                    |string |String of the form "username:password"       |
 |httpcustom |encryption              |boolean|Use encryption                               |
-|httpcustom |shouldcontain           |string |HTTP response should contain this string     |
-|httpcustom |shouldnotcontain        |string |HTTP response should not contain this string |
 |httpcustom |port                    |integer|Port to check                                |
-|httpcustom |postdata                |hash   |Hash of POST parameters                      |
-|httpcustom |requestheaders          |hash   |Hash of HTTP request headers                 |
 |imap       |encryption              |boolean|Use encryption                               |
 |imap       |port                    |integer|Port to check                                |
 |imap       |stringtoexpect          |string |Response should contain this string          |
