@@ -60,6 +60,7 @@
 ### Other properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
+|base       |autotags                |boolean|Whether to automatically populate `tags` and `filter_tags` with a hashed tag. Eliminates the need to manually specify filter_tags|
 |base       |filter_tags             |array  |List of tags to restrict actions to. It is **strongly** suggested to use this option as it can significantly reduce the communications overhead with the API as well as the amount of data to be processed. `filter_tags => ['foo', 'bar']` would restrict actions to checks tagged with `'foo'` or `'bar'`. [Further reading](https://github.com/cwells/puppet-pingdom/wiki#the-importance-of-filter_tags).|
 |base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Setting this to any value incurs a small overhead on every resource check. Leave unset in production for best performance.|
 |base       |use_legacy_notifications|boolean|Enable legacy notifications (default: true)|
