@@ -26,7 +26,7 @@ pingdom_check { $checkname:
 
 ---
 
-**Attention**
+**Attention:**
 The information below is still relevant, although the solutions outlined in it have been subsumed into the `autofilter` feature. You don't need to worry about this unless you plan on disabling `autofilter` (not recommended) or just want to know more about why it's such a necessary feature. 
 
 ### The importance of `filter_tags`
