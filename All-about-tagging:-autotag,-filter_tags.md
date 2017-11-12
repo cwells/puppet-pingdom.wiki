@@ -1,4 +1,32 @@
-This information is still relevant, although the solutions outlined in it have been subsumed into the `autotag` feature (introduced in version 0.5.0). You don't need to worry about this unless you plan on disabling `autotags` (not recommended).
+### Autofilter
+[0.5.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduces the concept of autotags. This feature is enabled like so:
+
+```puppet
+Pingdom_check {
+    autofilter => true
+}
+```
+Enabling this feature causes all checks created by Puppet to automatically have a tag injected that is composed of a shortened SHA1 hash of the check `name` prefixed with "puppet-", e.g. `puppet-0e5f0eb`. The purpose of this tag is to allow the check to be retrieved efficiently in the future. However, if you have existing checks with the same `name` property, they will not be managed, since they lack this tag. You can address this issue one of two ways:
+
+###### delete existing checks and let Puppet create new ones
+This is easy and guaranteed to work. However you'll also lose your historical uptime data, so it's not ideal.
+
+###### update existing checks with the tag
+A second, more involved, approach would be to tag existing resources with a hashed tag exactly the way that `autotag` would. For example:
+
+```puppet
+$checkname = "http://domain.com/health"
+$hashtag = sha1($checkname)[0,5]
+pingdom_check { $checkname:
+    ensure => present,
+    url    => $checkname,
+    tags => ['http', $hashtag]
+}
+```
+
+---
+
+The information below is still relevant, although the solutions outlined in it have been subsumed into the `autofilter` feature (introduced in version 0.5.0). You don't need to worry about this unless you plan on disabling `autofilter` (not recommended). 
 
 ### The importance of `filter_tags`
 [0.4.2](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduced an important new parameter, `filter_tags => []`. This parameter is a list of tags that restrict API queries to only return resources tagged with a tag from this list. The reason this is such an important feature is that it can _vastly_ reduce the amount of traffic being sent from the API as well as the amount of data that must be processed inside the module. Without this feature, _every_ resource will request an HTTP payload containing the _entire_ list of every check in your account. If you have more than a few checks, this will impact the length of your Puppet run and consume excessive resources.
