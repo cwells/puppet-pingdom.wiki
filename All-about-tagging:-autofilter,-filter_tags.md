@@ -8,10 +8,10 @@ Pingdom_check {
 ```
 Enabling this feature causes all checks created by Puppet to automatically have a tag injected that is composed of a shortened SHA1 hash of the check `name` prefixed with "puppet-", e.g. `puppet-0e5f0eb`. The purpose of this tag is to allow the check to be retrieved efficiently in the future. However, if you have existing checks with the same `name` property, they will not be managed, since they lack this tag. You can address this issue one of two ways:
 
-###### delete existing checks and let Puppet create new ones
+###### Delete existing checks and let Puppet create new ones
 This is easy and guaranteed to work. However you'll also lose your historical uptime data, so it's not ideal.
 
-###### update existing checks with the tag
+###### Update existing checks with the tag
 A second, more involved, approach would be to tag existing resources with a hashed tag exactly the way that `autotag` would. For example:
 
 ```puppet
@@ -26,7 +26,7 @@ pingdom_check { $checkname:
 
 ---
 
-###### Attention
+**Attention**
 The information below is still relevant, although the solutions outlined in it have been subsumed into the `autofilter` feature. You don't need to worry about this unless you plan on disabling `autofilter` (not recommended) or just want to know more about why it's such a necessary feature. 
 
 ### The importance of `filter_tags`
