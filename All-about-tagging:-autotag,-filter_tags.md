@@ -1,5 +1,5 @@
 ### Autofilter
-[0.5.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduces the concept of autotags. This feature is enabled like so:
+[0.5.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduces the concept of autofilters. This feature is enabled like so:
 
 ```puppet
 Pingdom_check {
