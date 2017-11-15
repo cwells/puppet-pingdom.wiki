@@ -24,7 +24,7 @@ pingdom_check { $checkname:
 }
 ```
 
-Note that prior to 0.6.0, `autofilter` is `false` by default. The default is `true` since 0.6.0.
+Note that prior to 0.6.0, `autofilter` defaulted to `false`, and defaults to `true` since.
 
 ---
 
