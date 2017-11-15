@@ -4,7 +4,7 @@
 |base       |username <sup>[1]</sup>   |string |Pingdom username                           |
 |base       |password <sup>[1]</sup>   |string |Pingdom password                           |
 |base       |appkey <sup>[1]</sup>     |string |Pingdom API key                            |
-|base       |name <sup>[1]</sup>       |string |Check name, must be unique                 |
+|base       |name <sup>[1]</sup>       |string |User name, must be unique                  |
 <sup>1</sup> Required property.
 
 ### Provider-specific properties
