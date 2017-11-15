@@ -23,7 +23,9 @@ pingdom_check { $checkname:
     tags => ['http', $hashtag]
 }
 ```
+
 Note that prior to 0.6.0, `autofilter` is `false` by default. The default is `true` since 0.6.0.
+
 ---
 
 **Attention:**
