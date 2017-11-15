@@ -6,13 +6,13 @@ Pingdom_check {
     autofilter => true
 }
 ```
-Enabling this feature causes all checks created by Puppet to automatically have a tag injected that is composed of a shortened SHA1 hash of the check `name` prefixed with "puppet-", e.g. `puppet-0e5f0eb`. The purpose of this tag is to allow the check to be retrieved efficiently in the future. However, if you have existing checks with the same `name` property, they will not be managed, since they lack this tag. You can address this issue one of two ways:
+Enabling this feature causes all checks created by Puppet to automatically have a tag injected that is composed of a shortened SHA1 hash of the check `name` prefixed with "puppet-", e.g. `puppet-0e5f0eb`. The purpose of this tag is to allow the check to be retrieved efficiently in the future. However, if you have existing checks with the same `name` property, they will not be managed, since they lack this tag. You can easily address this issue one of two ways:
 
 ###### Delete existing checks and let Puppet create new ones
 This is easy and guaranteed to work. However you'll also lose your historical uptime data, so it's not ideal.
 
 ###### Update existing checks with the tag
-A second, more involved, approach would be to tag existing resources with a hashed tag exactly the way that `autotag` would. For example:
+A second approach is be to tag existing resources with a hashed tag exactly the way that `autotag => true` would. As such, there is another possible parameter: `autotag => 'bootstrap'`. Setting `autotag` to `bootstrap` tells the module to create the hash tag for the check, but not to filter queries using the tag. This means that if your check in Puppet is named the same as the check in Pingdom, this module will locate and update them. Once all the checks are updated, just set `autotag => true` (or remove the line, since `true` is the default).
 
 ```puppet
 $checkname = "http://domain.com/health"
