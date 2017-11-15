@@ -11,7 +11,7 @@
 ### Provider-specific properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|user       |contact_targets         |Array  |Array of contact targets                     |
+|user       |contact_targets         |Array  |Array of contact targets (email or sms)      |
 
 <sup>1</sup> Required property.
 
