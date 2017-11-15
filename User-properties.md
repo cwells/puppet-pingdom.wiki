@@ -11,7 +11,7 @@
 ### Provider-specific properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|user       |contact_targets         |array  |Array of contact targets (email or sms)      |
+|user       |contact_targets         |array  |Array of contact targets (email or sms). Email takes has one required parameter, `email`. SMS takes two required parameters, `number` and `countrycode`. You may specify a `severity` level for both.|
 |user       |primary                 |boolean|Flags this contact as the "Owner" in the UI. Doesn't confer additional privileges. Only one user can be flagged as `primary`, although Puppet can't enforce that.|
 
 <sup>1</sup> Required property.
