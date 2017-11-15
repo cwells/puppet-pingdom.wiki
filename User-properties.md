@@ -1,0 +1,31 @@
+### Base properties
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
+|base       |username <sup>[1]</sup>   |string |Pingdom username                           |
+|base       |password <sup>[1]</sup>   |string |Pingdom password                           |
+|base       |appkey <sup>[1]</sup>     |string |Pingdom API key                            |
+|base       |name <sup>[1]</sup>       |string |Check name, must be unique                 |
+<sup>1</sup> Required property.
+
+### Provider-specific properties
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
+|user       |contact_targets         |Array  |Array of contact targets                     |
+<sup>1</sup> Required property.
+
+### Other properties
+|Provider   |Property                |Type   |Description                                  |
+|-----------|------------------------|-------|-------------------------------------------- |
+|base       |logging                 |string |Set the log level for API requests. (ERROR, INFO, WARN, DEBUG). Setting this to any value incurs a small overhead on every resource check. Leave unset in production for best performance.|
+|base       |credentials_file        |string |Path to YAML file containing Pingdom credentials. Useful for debugging and testing. Don't use in production. If present, other credential options are ignored.|
+
+### Examples
+```puppet
+pingdom_user { 'DevOps':
+    ensure          => present,
+    contact_targets => [
+        { email  => 'devops@domain.com' },
+        { number => '555-123-1212', countrycode => '1' }
+    ]
+}
+```
