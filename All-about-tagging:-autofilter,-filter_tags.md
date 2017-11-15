@@ -1,5 +1,5 @@
 ### Autofilter
-[0.5.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduces the concept of autofilters. This feature is enabled like so:
+[0.5.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.4.2) introduced the concept of autofilters. This feature is enabled like so:
 
 ```puppet
 Pingdom_check {
@@ -12,7 +12,7 @@ Enabling this feature causes all checks created by Puppet to automatically have 
 This is easy and guaranteed to work. However you'll also lose your historical uptime data, so it's not ideal.
 
 ###### Update existing checks with the tag
-A second approach is to tag existing resources with a hashed tag exactly the way that `autotag => true` would. As such, there is another possible parameter, introduced in 0.6.0: `autotag => 'bootstrap'`. Setting `autotag` to `bootstrap` tells the module to create the hash tag for the check, but not to filter queries using the tag. This means that if your check in Puppet is named the same as the check in Pingdom, this module will locate and update them. Once all the checks are updated, just set `autotag => true` (or remove the line, since `true` is the default).
+A second approach is to tag existing resources with a hashed tag exactly the way that `autotag => true` would. As such, there is another possible parameter, introduced in [0.6.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.6.0): `autotag => 'bootstrap'`. Setting `autotag` to `bootstrap` tells the module to create the hash tag for the check, but not to filter queries using the tag. This means that if your check in Puppet is named the same as the check in Pingdom, this module will locate and update them. Once all the checks are updated, just set `autotag => true` (or remove the line, since `true` is the default).
 
 ```puppet
 $checkname = "http://domain.com/health"
@@ -23,7 +23,7 @@ pingdom_check { $checkname:
     tags => ['http', $hashtag]
 }
 ```
-
+Note that prior to 0.6.0, `autofilter` is `false` by default. The default is `true` since 0.6.0.
 ---
 
 **Attention:**
