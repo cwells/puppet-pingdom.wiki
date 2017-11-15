@@ -14,16 +14,6 @@ This is easy and guaranteed to work. However you'll also lose your historical up
 ###### Update existing checks with the tag
 A second approach is to tag existing resources with a hashed tag exactly the way that `autotag => true` would. As such, there is another possible parameter, introduced in [0.6.0](https://github.com/cwells/puppet-pingdom/releases/tag/0.6.0): `autotag => 'bootstrap'`. Setting `autotag` to `bootstrap` tells the module to create the hash tag for the check, but not to filter queries using the tag. This means that if your check in Puppet is named the same as the check in Pingdom, this module will locate and update them. Once all the checks are updated, just set `autotag => true` (or remove the line, since `true` is the default).
 
-```puppet
-$checkname = "http://domain.com/health"
-$hashtag = sha1($checkname)[0,5]
-pingdom_check { $checkname:
-    ensure => present,
-    url    => $checkname,
-    tags => ['http', $hashtag]
-}
-```
-
 Note that prior to 0.6.0, `autofilter` defaulted to `false`, and defaults to `true` since.
 
 ---
