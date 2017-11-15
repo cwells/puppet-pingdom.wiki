@@ -12,7 +12,7 @@ Enabling this feature causes all checks created by Puppet to automatically have 
 This is easy and guaranteed to work. However you'll also lose your historical uptime data, so it's not ideal.
 
 ###### Update existing checks with the tag
-A second approach is be to tag existing resources with a hashed tag exactly the way that `autotag => true` would. As such, there is another possible parameter: `autotag => 'bootstrap'`. Setting `autotag` to `bootstrap` tells the module to create the hash tag for the check, but not to filter queries using the tag. This means that if your check in Puppet is named the same as the check in Pingdom, this module will locate and update them. Once all the checks are updated, just set `autotag => true` (or remove the line, since `true` is the default).
+A second approach is to tag existing resources with a hashed tag exactly the way that `autotag => true` would. As such, there is another possible parameter: `autotag => 'bootstrap'`. Setting `autotag` to `bootstrap` tells the module to create the hash tag for the check, but not to filter queries using the tag. This means that if your check in Puppet is named the same as the check in Pingdom, this module will locate and update them. Once all the checks are updated, just set `autotag => true` (or remove the line, since `true` is the default).
 
 ```puppet
 $checkname = "http://domain.com/health"
