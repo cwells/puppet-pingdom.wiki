@@ -1,13 +1,14 @@
 ### Base properties
-|Provider   |Property                |Type   |Description                                  |
-|-----------|------------------------|-------|-------------------------------------------- |
-|base       |username <sup>[1]</sup>   |string |Pingdom username                             |
-|base       |password <sup>[1]</sup>   |string |Pingdom password                             |
-|base       |appkey <sup>[1]</sup>     |string |Pingdom API key                              |
-|base       |name <sup>[1]</sup>       |string |Check name, must be unique                   |
-|base       |host <sup>[1]</sup>       |string |Target host                                  |
-|base       |contacts                |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check.| 
-|base       |ipv6                    |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address                      |	
+|Provider   |Property                    |Type   |Description                                  |
+|-----------|----------------------------|-------|-------------------------------------------- |
+|base       |account_email <sup>[1]</sup>|string |Pingdom owner email                          |
+|base       |user_email <sup>[1]</sup>   |string |Pingdom current user email                   |
+|base       |password <sup>[1]</sup>     |string |Pingdom password                             |
+|base       |appkey <sup>[1]</sup>       |string |Pingdom API key                              |
+|base       |name <sup>[1]</sup>         |string |Check name, must be unique                   |
+|base       |host <sup>[1]</sup>         |string |Target host                                  |
+|base       |contacts                    |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check.| 
+|base       |ipv6                        |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address                      |	
 |base       |notifyagainevery        |integer|Notify again every n result. 0 means that no extra notifications will be sent|
 |base       |notifywhenbackup        |boolean|Notify when back up again                    |
 |base       |paused                  |boolean|Paused                                       |
