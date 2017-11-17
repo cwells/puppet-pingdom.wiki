@@ -1,7 +1,8 @@
 ### Base properties
 |Provider   |Property                |Type   |Description                                  |
 |-----------|------------------------|-------|-------------------------------------------- |
-|base       |username <sup>[1]</sup>   |string |Pingdom username                           |
+|base       |account_email <sup>[1]</sup> |string |Pingdom primary email address           |
+|base       |user_email <sup>[1]</sup> |string |Pingdom user email address                 |
 |base       |password <sup>[1]</sup>   |string |Pingdom password                           |
 |base       |appkey <sup>[1]</sup>     |string |Pingdom API key                            |
 |base       |name <sup>[1]</sup>       |string |User name, must be unique                  |
