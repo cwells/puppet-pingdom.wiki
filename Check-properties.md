@@ -16,7 +16,6 @@
 |base       |resolution              |integer|Check resolution (1, 5, 15, 30, 60)          |
 |base       |sendnotificationwhendown|boolean|Send notification when down n times          |
 |base       |tags                    |array  |Check tags. Can only include alphanumeric, hyphen, and underscore characters (list of strings)                 |
-|base       |use_legacy_notifications|boolean|Whether to use legacy (simple) notifications |
 
 <sup>1</sup> Required property.
 
