@@ -3,7 +3,7 @@
 |-----------|--------------------------|-------|-------------------------------------------- |
 |base       |account_email <sup>[1]</sup> |string |Pingdom primary email address             |
 |base       |user_email <sup>[1]</sup> |string |Pingdom user email address                 |
-|base       |password <sup>[1]</sup>   |string |Pingdom password                           |
+|base       |password <sup>[1]</sup>   |string |Pingdom API password                       |
 |base       |appkey <sup>[1]</sup>     |string |Pingdom API key                            |
 |base       |name <sup>[1]</sup>       |string |User name, must be unique                  |
 
