@@ -1,10 +1,10 @@
 |Provider   |Property                |Type   |Description                                                                  |
-|-----------|------------------------|-------|-----------------------------------------------------------------|
-|base       |account_email <sup>[1]</sup>|string |Pingdom owner email                          |
-|base       |user_email <sup>[1]</sup>  |string |Pingdom current user email                   |
-|base       |password <sup>[1]</sup>    |string |Pingdom API key                                               |
-|base       |appkey <sup>[1]</sup>      |string |Pingdom API key                                               |
-|base       |firstname                  |string |Resource name, must be unique                          |
+|-----------|---------------------------|-------|-----------------------------------------------------------|
+|base       |account_email <sup>[1]</sup>|string |Pingdom owner email                                       |
+|base       |user_email <sup>[1]</sup>  |string |Pingdom current user email                                 |
+|base       |password <sup>[1]</sup>    |string |Pingdom API password                                       |
+|base       |appkey <sup>[1]</sup>      |string |Pingdom API key                                            |
+|base       |firstname                  |string |Resource name, must be unique                              |
 |base       |lastname                   |string |Resource name, must be unique                              |
 |base       |company                    |string |Resource name, must be unique                              |
 |base       |email                      |string |Resource name, must be unique                              |
