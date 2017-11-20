@@ -4,23 +4,23 @@
 |base       |user_email <sup>[1]</sup>  |string |Pingdom current user email                                 |
 |base       |password <sup>[1]</sup>    |string |Pingdom API password                                       |
 |base       |appkey <sup>[1]</sup>      |string |Pingdom API key                                            |
-|base       |firstname                  |string |Resource name, must be unique                              |
-|base       |lastname                   |string |Resource name, must be unique                              |
-|base       |company                    |string |Resource name, must be unique                              |
-|base       |email                      |string |Resource name, must be unique                              |
-|base       |billing_email              |string |Resource name, must be unique                              |
-|base       |cellphone                  |string |Resource name, must be unique                              |
-|base       |cellcountrycode            |string |Resource name, must be unique                              |
-|base       |cellcountryiso             |string |Resource name, must be unique                              |
-|base       |phone                      |string |Resource name, must be unique                              |
-|base       |phonecountrycode           |string |Resource name, must be unique                              |
-|base       |phonecountryiso            |string |Resource name, must be unique                              |
-|base       |address                    |string |Resource name, must be unique                              |
-|base       |address2                   |string |Resource name, must be unique                              |
-|base       |zip                        |string |Resource name, must be unique                              |
-|base       |location                   |string |Resource name, must be unique                              |
-|base       |state                      |string |Resource name, must be unique                              |
-|base       |description                |string |Resource name, must be unique                              |
+|base       |firstname                  |string |                        |
+|base       |lastname                   |string |                            |
+|base       |company                    |string |                             |
+|base       |email                      |string |                               |
+|base       |billing_email              |string |                              |
+|base       |cellphone                  |string |                               |
+|base       |cellcountrycode            |string |                               |
+|base       |cellcountryiso             |string |                              |
+|base       |phone                      |string |                              |
+|base       |phonecountrycode           |string |                              |
+|base       |phonecountryiso            |string |                               |
+|base       |address                    |string |                               |
+|base       |address2                   |string |                              |
+|base       |zip                        |string |                               |
+|base       |location                   |string |                              |
+|base       |state                      |string |                           |
+|base       |description                |string |                          |
 
 <sup>1</sup> Required property.
 
@@ -32,7 +32,7 @@
 
 ### Examples
 ```puppet
-pingdom_settings {
+pingdom_settings { 'Pingdom Settings':
     username  => Sensitive($pingdom_username),
     password  => Sensitive($pingdom_password),
     appkey    => $pingdom_appkey,
