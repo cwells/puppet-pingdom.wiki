@@ -2,6 +2,7 @@
 |-----------|------------------------|-------|-----------------------------------------------------------------|
 |base       |account_email <sup>[1]</sup>|string |Pingdom owner email                          |
 |base       |user_email <sup>[1]</sup>   |string |Pingdom current user email                   |
+|base       |password <sup>[1]</sup>    |string |Pingdom API password                                       |
 |base       |appkey <sup>[1]</sup>      |string |Pingdom API key                                               |
 |base       |name <sup>[1]</sup>        |string |Contact name, must be unique                                  |
 |base       |email <sup>[1]</sup>       |string |Contact email address                                         |
