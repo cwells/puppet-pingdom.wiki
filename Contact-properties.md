@@ -5,14 +5,7 @@
 |base       |password <sup>[1]</sup>    |string |Pingdom API password                                       |
 |base       |appkey <sup>[1]</sup>      |string |Pingdom API key                                               |
 |base       |name <sup>[1]</sup>        |string |Contact name, must be unique                                  |
-|base       |email <sup>[1]</sup>       |string |Contact email address                                         |
-|base       |cellphone <sup>[1]</sup>   |string |Contact cellphone number                                      |	
-|base       |countrycode <sup>[1]</sup> |string |Phone number country code (e.g. "1" for US)                   |	
-|base       |countryiso <sup>[1]</sup>  |string |Country ISO abbreviation, (e.g. "US" for US)                  |	
-|base       |defaultsmsprovider      |string |SMS provider (one of 'clickatell', 'bulksms', 'esendex','cellsynt')|                                            
-|base       |directtwitter           |boolean|Send tweets as direct messages                                   |	
-|base       |paused                  |boolean|Alerts are paused for this contact                               |	
-|base       |twitteruser             |string |Twitter username                                                 |	
+|base       |contact_targets            |array  |Contact targets                                         |
 
 <sup>1</sup> Required property.
 
@@ -27,14 +20,14 @@
 Pingdom_contact {
     username    => Sensitive($pingdom_username),
     password    => Sensitive($pingdom_password),
-    appkey      => $pingdom_appkey,
-    countrycode => '1',
-    countryiso  => 'US'
+    appkey      => $pingdom_appkey
 }
 
-pingdom_contact { 'DevOps':
-    ensure    => present,
-    email     => 'devops@company.com',
-    cellphone => '555-222-4444'
+pingdom_user { 'DevOps Pager':
+    ensure          => present,
+    contact_targets => [
+        { number => '555-123-1213', countrycode => '1', provider='NEXMO', severity='HIGH' },
+        { email  => 'devops@company.com', severity='LOW' }
+    ]
 }
 ```
