@@ -18,9 +18,10 @@
 ### Examples
 ```puppet
 Pingdom_contact {
-    username    => Sensitive($pingdom_username),
-    password    => Sensitive($pingdom_password),
-    appkey      => $pingdom_appkey
+    account_email => Sensitive($pingdom_account_email),
+    user_email    => Sensitive($pingdom_user_email),
+    password      => Sensitive($pingdom_password),
+    appkey        => $pingdom_appkey
 }
 
 pingdom_user { 'DevOps Pager':
