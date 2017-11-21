@@ -33,12 +33,13 @@
 ### Examples
 ```puppet
 pingdom_settings { 'Pingdom Settings':
-    username  => Sensitive($pingdom_username),
-    password  => Sensitive($pingdom_password),
-    appkey    => $pingdom_appkey,
-    company   => 'Company, Inc.',
-    firstname => 'John',
-    lastname  => 'Doe',
-    email     => 'jdoe@company.com'
+    account_email => Sensitive($pingdom_account_email),
+    user_email    => Sensitive($pingdom_user_email),
+    password      => Sensitive($pingdom_password),
+    appkey        => $pingdom_appkey,
+    company       => 'Company, Inc.',
+    firstname     => 'John',
+    lastname      => 'Doe',
+    email         => 'jdoe@company.com'
 }
 ```
