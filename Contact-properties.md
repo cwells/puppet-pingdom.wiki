@@ -17,13 +17,6 @@
 
 ### Examples
 ```puppet
-Pingdom_contact {
-    account_email => Sensitive($pingdom_account_email),
-    user_email    => Sensitive($pingdom_user_email),
-    password      => Sensitive($pingdom_password),
-    appkey        => $pingdom_appkey
-}
-
 pingdom_user { 'DevOps Pager':
     ensure          => present,
     contact_targets => [
