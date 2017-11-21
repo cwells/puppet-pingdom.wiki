@@ -73,9 +73,7 @@ Pingdom_check {
     contacts    => [
         'DevOps',
         'DevOps Pager'
-    ],
-    paused      => true,
-    filter_tags => ['puppet-managed']
+    ]
 }
 
 pingdom_check { "http://${facts['fqdn']}/check":
@@ -96,6 +94,6 @@ pingdom_check { "http://${facts['fqdn']}/check":
     ipv6             => false,
     notifyagainevery => 0,
     notifywhenbackup => false,
-    tags             => ['http', 'puppet-managed']
+    tags             => ['http']
 }
 ```
