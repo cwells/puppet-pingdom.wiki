@@ -7,7 +7,8 @@
 |base       |appkey <sup>[1]</sup>       |string |Pingdom API key                              |
 |base       |name <sup>[1]</sup>         |string |Check name, must be unique                   |
 |base       |host <sup>[1]</sup>         |string |Target host                                  |
-|base       |contacts                    |array  |List of contact names for this check (list of strings). These contacts resources will be autorequired, so it's not necessary to `require` them explicitly in the check.| 
+|base       |users                       |array  |List of user contact names for this check (list of strings). These user resources will be autorequired, so it's not necessary to `require` them explicitly in the check.|
+|base       |teams                       |array  |List of team contact names for this check (list of strings). These team resources will be autorequired, so it's not necessary to `require` them explicitly in the check.|  
 |base       |ipv6                        |boolean|Use ipv6 instead of ipv4 unless `host` is ipv4 address                      |	
 |base       |notifyagainevery        |integer|Notify again every n result. 0 means that no extra notifications will be sent|
 |base       |notifywhenbackup        |boolean|Notify when back up again                    |
@@ -67,13 +68,12 @@
 ### Examples
 ```puppet
 Pingdom_check {
-    username    => Sensitive($pingdom_username),
-    password    => Sensitive($pingdom_password),
-    appkey      => $pingdom_appkey,
-    contacts    => [
-        'DevOps',
-        'DevOps Pager'
-    ]
+    account_email => Sensitive($pingdom_account_email),
+    user_email    => Sensitive($pingdom_user_email),
+    password      => Sensitive($pingdom_password),
+    appkey        => $pingdom_appkey,
+    users         => ['DevOps Pager'],
+    teams         => ['DevOps']
 }
 
 pingdom_check { "http://${facts['fqdn']}/check":
