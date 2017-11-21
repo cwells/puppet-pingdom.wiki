@@ -67,15 +67,6 @@
 
 ### Examples
 ```puppet
-Pingdom_check {
-    account_email => Sensitive($pingdom_account_email),
-    user_email    => Sensitive($pingdom_user_email),
-    password      => Sensitive($pingdom_password),
-    appkey        => $pingdom_appkey,
-    users         => ['DevOps Pager'],
-    teams         => ['DevOps']
-}
-
 pingdom_check { "http://${facts['fqdn']}/check":
     ensure           => present,
     provider         => 'http',
@@ -94,6 +85,8 @@ pingdom_check { "http://${facts['fqdn']}/check":
     ipv6             => false,
     notifyagainevery => 0,
     notifywhenbackup => false,
+    users            => ['DevOps Pager'],
+    teams            => ['DevOps'],
     tags             => ['http']
 }
 ```
